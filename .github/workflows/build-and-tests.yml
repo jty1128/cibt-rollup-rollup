@@ -5,17 +5,8 @@ env:
   MACOSX_DEPLOYMENT_TARGET: '10.13'
 
 on:
-  push:
-    branches:
-      - master
-    tags:
-      - 'v*.*.**'
   pull_request:
-    types:
-      - synchronize
-      - opened
-      - reopened
-  merge_group:
+    branches: ["cibt-base-fbf45a2ce6b9"]
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
